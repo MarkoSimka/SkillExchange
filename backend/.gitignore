@@ -1,0 +1,88 @@
+############################################
+# Symfony
+############################################
+
+###> symfony/framework-bundle ###
+/.env.local
+/.env.local.php
+/.env.*.local
+/config/secrets/*/*.decrypt.private.php
+/public/bundles/
+/var/
+/vendor/
+###< symfony/framework-bundle ###
+
+###> symfony/asset-mapper ###
+/public/assets/
+/assets/vendor/
+###< symfony/asset-mapper ###
+
+############################################
+# PHP / Composer
+############################################
+
+/composer.phar
+/vendor/
+
+############################################
+# PHPUnit
+############################################
+
+###> phpunit/phpunit ###
+/.phpunit.cache/
+/coverage/
+/coverage.xml
+/phpunit.xml
+###< phpunit/phpunit ###
+
+############################################
+# Logs
+############################################
+
+/var/log/
+/logs/
+*.log
+
+############################################
+# Cache
+############################################
+
+/var/cache/
+/.cache/
+
+############################################
+# Runtime
+############################################
+
+/var/sessions/
+/var/tmp/
+
+############################################
+# Docker
+############################################
+
+docker-compose.override.yml
+docker-compose.local.yml
+
+############################################
+# IDE / OS
+############################################
+
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+############################################
+# Misc
+############################################
+
+*.swp
+*.swo
+*.bak
+*.orig
+*.tmp
+###> lexik/jwt-authentication-bundle ###
+/config/jwt/*.pem
+###< lexik/jwt-authentication-bundle ###

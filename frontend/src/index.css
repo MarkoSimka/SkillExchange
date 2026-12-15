@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Needed so descendants using h-full/percentage heights (e.g. the Jitsi iframe) can resolve. */
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  .material-symbols-outlined {
+    font-variation-settings:
+      'FILL' 0,
+      'wght' 400,
+      'GRAD' 0,
+      'opsz' 24;
+  }
+  .material-symbols-outlined[data-weight='fill'] {
+    font-variation-settings:
+      'FILL' 1,
+      'wght' 400,
+      'GRAD' 0,
+      'opsz' 24;
+  }
+}
+
+@layer components {
+  .pb-safe {
+    padding-bottom: max(env(safe-area-inset-bottom), 12px);
+  }
+
+  .card-hover {
+    transition: all 0.2s ease-in-out;
+  }
+  .glass-card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+  }
+  .bento-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    grid-auto-rows: 250px;
+  }
+  @media (min-width: 768px) {
+    .bento-grid { grid-template-columns: repeat(3, 1fr); }
+    .bento-wide { grid-column: span 2; }
+    .bento-tall { grid-row: span 2; }
+  }
+  .card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0px 10px 15px -3px rgba(0, 0, 0, 0.05);
+    border-color: rgba(53, 37, 205, 0.3); /* Primary color at 30% */
+  }
+}
