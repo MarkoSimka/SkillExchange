@@ -19,9 +19,9 @@ backend:checks:
     JWT_PUBLIC_KEY: "%kernel.project_dir%/config/jwt/public.pem"
     JWT_PASSPHRASE: gitlab-ci
   before_script:
-    - apk add --no-cache --virtual .build-deps $PHPIZE_DEPS icu-dev libxml2-dev
-    - docker-php-ext-install -j"$(nproc)" dom intl pdo_mysql xml xmlwriter
-    - apk add --no-cache icu-libs libxml2
+    - apk add --no-cache --virtual .build-deps $PHPIZE_DEPS icu-dev
+    - docker-php-ext-install -j"$(nproc)" intl pdo_mysql
+    - apk add --no-cache icu-libs
     - apk del .build-deps
     - composer install --working-dir=backend --no-interaction --prefer-dist --no-progress
   script:
