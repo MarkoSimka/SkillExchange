@@ -1,0 +1,159 @@
+erDiagram
+  USER {
+    int id PK
+    string username UK
+    string email UK
+    string password "hash"
+    text bio
+    string slug UK "nullable"
+    string title
+    string timezone
+    string avatar_url
+    string location
+    boolean is_verified
+    datetime created_at
+    datetime updated_at
+  }
+  SKILL {
+    int id PK
+    string name UK
+    string category
+    text description
+  }
+  USER_SKILL {
+    int id PK
+    int user_id FK
+    int skill_id FK
+    string intent "teach | learn"
+    string level "beginner | advanced | expert"
+    string unique_user_skill_intent "UNQ user_id, skill_id, intent"
+  }
+  AVAILABILITY_SLOT {
+    int id PK
+    int user_id FK
+    smallint day_of_week
+    time start_time
+    time end_time
+    string timezone
+    boolean enabled
+  }
+  SESSION {
+    int id PK
+    int learner_id FK
+    int mentor_id FK
+    int skill_id FK
+    string title
+    text notes
+    datetime scheduled_at
+    int duration
+    string meeting_url
+    string status "pending | accepted | declined | rescheduled | cancelled | completed"
+    datetime created_at
+    datetime updated_at
+  }
+  REVIEW {
+    int id PK
+    int session_id FK
+    int reviewer_id FK
+    int reviewee_id FK
+    float rating
+    text comment
+    datetime created_at
+    datetime updated_at
+    string unique_session_reviewer "UNQ session_id, reviewer_id"
+  }
+  PROJECT {
+    int id PK
+    int user_id FK
+    string title
+    text description
+    string image_url
+    boolean open_source
+    json tags
+    datetime created_at
+    datetime updated_at
+  }
+  ACHIEVEMENT {
+    int id PK
+    int user_id FK
+    string title
+    text description
+    string icon
+    datetime achieved_at
+  }
+  BADGE {
+    int id PK
+    string name UK
+    text description
+    string icon
+    text requirement
+  }
+  USER_BADGE {
+    int id PK
+    int user_id FK
+    int badge_id FK
+    datetime awarded_at
+    string unique_user_badge "UNQ user_id, badge_id"
+  }
+  COMMUNITY_POST {
+    int id PK
+    int author_id FK
+    text content
+    string image_url
+    datetime created_at
+    datetime updated_at
+  }
+  POST_COMMENT {
+    int id PK
+    int post_id FK
+    int author_id FK
+    text content
+    datetime created_at
+    datetime updated_at
+  }
+  POST_LIKE {
+    int id PK
+    int post_id FK
+    int user_id FK
+    datetime created_at
+    string unique_post_user "UNQ post_id, user_id"
+  }
+  CONNECTION {
+    int id PK
+    int follower_id FK
+    int following_id FK
+    datetime created_at
+    string unique_follower_following "UNQ follower_id, following_id"
+  }
+  FILE_METADATA {
+    int id PK
+    int user_id FK
+    string original_filename
+    string stored_key
+    string mime_type
+    int file_size
+    string s3_key "nullable"
+    datetime created_at
+  }
+
+  USER ||--o{ USER_SKILL : "has skills"
+  SKILL ||--o{ USER_SKILL : "describes"
+  USER ||--o{ AVAILABILITY_SLOT : "has availability"
+  USER ||--o{ SESSION : "learner"
+  USER ||--o{ SESSION : "mentor"
+  SKILL ||--o{ SESSION : "session topic"
+  SESSION ||--o{ REVIEW : "reviewed by participants"
+  USER ||--o{ REVIEW : "reviewer"
+  USER ||--o{ REVIEW : "reviewee"
+  USER ||--o{ PROJECT : "owns"
+  USER ||--o{ ACHIEVEMENT : "earns"
+  USER ||--o{ USER_BADGE : "receives"
+  BADGE ||--o{ USER_BADGE : "awarded as"
+  USER ||--o{ COMMUNITY_POST : "authors"
+  COMMUNITY_POST ||--o{ POST_COMMENT : "has comments"
+  USER ||--o{ POST_COMMENT : "writes"
+  COMMUNITY_POST ||--o{ POST_LIKE : "has likes"
+  USER ||--o{ POST_LIKE : "likes"
+  USER ||--o{ CONNECTION : "follower"
+  USER ||--o{ CONNECTION : "following"
+  USER ||--o{ FILE_METADATA : "owns"

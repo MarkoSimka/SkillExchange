@@ -1,0 +1,20 @@
+flowchart TD
+  start((Почеток)) --> choose{Избор на режим}
+  choose -->|Регистрација| registerForm["Внеси username, e-mail,<br/>лозинка и потврда"]
+  choose -->|Најава| loginForm["Внеси e-mail и лозинка"]
+  registerForm --> frontCheck{"Полињата и лозинката<br/>се валидни?"}
+  frontCheck -->|Не| validationError["Прикажи грешка во формата"]
+  validationError --> registerForm
+  frontCheck -->|Да| registerRequest["POST /auth/register"]
+  registerRequest --> registered{"Регистрацијата<br/>успешна?"}
+  registered -->|Не: невалиден внес/<br/>дупликат| registrationError["Прикажи API грешка"]
+  registrationError --> endFail((Крај без најава))
+  registered -->|Да| loginForm
+  loginForm --> loginRequest["POST /auth/login"]
+  loginRequest --> credentials{"Креденцијалите<br/>се точни?"}
+  credentials -->|Не| authError["Прикажи грешка за најава"]
+  authError --> endFail
+  credentials -->|Да| issueToken["Symfony издава JWT"]
+  issueToken --> storeToken["Клиентот чува токен<br/>и кориснички профил"]
+  storeToken --> dashboard["Отвори заштитена контролна табла"]
+  dashboard --> endOk((Успешна автентикација))

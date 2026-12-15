@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1250" height="900" viewBox="0 0 1250 900" role="img" aria-labelledby="title desc">
+  <title id="title">Активност за приклучување на Jitsi состанок</title>
+  <desc id="desc">Клиент бара приклучување, backend проверува сесија, учесник и статус, а Jitsi IFrame се вчитува.</desc>
+  <defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8Z" fill="#475569"/></marker><style>
+    .node{fill:#eff6ff;stroke:#2563eb;stroke-width:2;rx:12}.decision{fill:#fef3c7;stroke:#d97706;stroke-width:2}.ok{fill:#dcfce7;stroke:#16a34a;stroke-width:2;rx:12}.bad{fill:#fee2e2;stroke:#dc2626;stroke-width:2;rx:12}.t{font:16px sans-serif;fill:#0f172a;text-anchor:middle}.s{font:13px sans-serif;fill:#475569}.line{fill:none;stroke:#475569;stroke-width:2;marker-end:url(#a)}
+  </style></defs>
+  <rect width="1250" height="900" fill="#fff"/>
+  <circle cx="625" cy="30" r="13" fill="#0f172a"/>
+  <path d="M625 43V72" class="line"/>
+  <rect x="440" y="74" width="370" height="70" class="node"/><text x="625" y="103" class="t"><tspan x="625">Отвори заштитена</tspan><tspan x="625" dy="22">/sessions/{id}/meeting</tspan></text>
+  <path d="M625 144V174" class="line"/>
+  <rect x="440" y="176" width="370" height="70" class="node"/><text x="625" y="205" class="t"><tspan x="625">POST /sessions/{id}/join</tspan><tspan x="625" dy="22">со Bearer JWT</tspan></text>
+  <path d="M625 246V275" class="line"/>
+  <polygon points="625,275 740,325 625,375 510,325" class="decision"/><text x="625" y="320" class="t"><tspan x="625">Сесијата</tspan><tspan x="625" dy="22">постои?</tspan></text>
+  <path d="M510 325H290V400" class="line"/><text x="385" y="312" class="s">не</text>
+  <path d="M625 375V405" class="line"/><text x="642" y="395" class="s">да</text>
+  <polygon points="625,405 750,455 625,505 500,455" class="decision"/><text x="625" y="450" class="t"><tspan x="625">Корисник е</tspan><tspan x="625" dy="22">учесник?</tspan></text>
+  <path d="M500 455H290V530" class="line"/><text x="380" y="442" class="s">не</text>
+  <path d="M625 505V535" class="line"/><text x="642" y="525" class="s">да</text>
+  <polygon points="625,535 750,585 625,635 500,585" class="decision"/><text x="625" y="580" class="t"><tspan x="625">Статус accepted</tspan><tspan x="625" dy="22">или completed?</tspan></text>
+  <path d="M500 585H400V570H380" class="line"/><text x="420" y="572" class="s">не</text>
+  <path d="M625 635V665" class="line"/><text x="642" y="655" class="s">да</text>
+  <rect x="440" y="667" width="370" height="70" class="ok"/><text x="625" y="696" class="t"><tspan x="625">Врати meetingRoom</tspan><tspan x="625" dy="22">skillexchange-session-{id}</tspan></text>
+  <path d="M625 737V765" class="line"/>
+  <rect x="440" y="767" width="370" height="70" class="node"/><text x="625" y="796" class="t"><tspan x="625">Вчитај Jitsi External API;</tspan><tspan x="625" dy="22">вгради IFrame</tspan></text>
+  <rect x="80" y="400" width="300" height="80" class="bad"/><text x="230" y="432" class="t"><tspan x="230">API 4xx/5xx или</tspan><tspan x="230" dy="23">пристапот е одбиен</tspan></text>
+  <rect x="80" y="530" width="300" height="80" class="bad"/><text x="230" y="562" class="t"><tspan x="230">Не е учесник или</tspan><tspan x="230" dy="23">статусот не дозволува join</tspan></text>
+  <path d="M440 802H370" class="line"/>
+  <rect x="70" y="760" width="300" height="85" class="bad"/><text x="220" y="792" class="t"><tspan x="220">Jitsi скриптата не се вчитува;</tspan><tspan x="220" dy="23">прикажи грешка</tspan></text>
+  <path d="M810 802H1000" class="line"/>
+  <rect x="1000" y="760" width="220" height="85" class="ok"/><text x="1110" y="792" class="t"><tspan x="1110">Состанок во Jitsi;</tspan><tspan x="1110" dy="23">Leave → детали</tspan></text>
+</svg>

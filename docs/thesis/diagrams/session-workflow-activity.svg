@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1050" viewBox="0 0 1500 1050" role="img" aria-labelledby="title desc">
+  <title id="title">Активност за барање и управување со менторска сесија</title>
+  <desc id="desc">Ученик бара сесија, менторот прифаќа или одбива, учесниците одржуваат состанок и рецензираат.</desc>
+  <defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8Z" fill="#475569"/></marker><style>
+    .node{fill:#eff6ff;stroke:#2563eb;stroke-width:2;rx:12}.decision{fill:#fef3c7;stroke:#d97706;stroke-width:2}.ok{fill:#dcfce7;stroke:#16a34a;stroke-width:2;rx:12}.bad{fill:#fee2e2;stroke:#dc2626;stroke-width:2;rx:12}.t{font:16px sans-serif;fill:#0f172a;text-anchor:middle}.s{font:13px sans-serif;fill:#475569}.line{fill:none;stroke:#475569;stroke-width:2;marker-end:url(#a)}
+  </style></defs>
+  <rect width="1500" height="1050" fill="#fff"/>
+  <circle cx="750" cy="30" r="13" fill="#0f172a"/>
+  <path d="M750 43V70" class="line"/>
+  <rect x="570" y="72" width="360" height="78" class="node"/><text x="750" y="103" class="t"><tspan x="750">Ученик избира ментор, вештина,</tspan><tspan x="750" dy="23">термин и испраќа барање</tspan></text>
+  <path d="M750 150V180" class="line"/>
+  <rect x="570" y="182" width="360" height="82" class="node"/><text x="750" y="214" class="t"><tspan x="750">Backend проверува учесници,</tspan><tspan x="750" dy="23">предавана вештина и полиња</tspan></text>
+  <path d="M750 264V292" class="line"/>
+  <polygon points="750,292 865,345 750,398 635,345" class="decision"/><text x="750" y="340" class="t"><tspan x="750">Барањето</tspan><tspan x="750" dy="22">валидно?</tspan></text>
+  <path d="M635 345H345V425" class="line"/><text x="480" y="331" class="s">не</text>
+  <rect x="175" y="427" width="340" height="75" class="bad"/><text x="345" y="458" class="t"><tspan x="345">Прикажи грешка;</tspan><tspan x="345" dy="22">не создавај сесија</tspan></text>
+  <path d="M750 398V430" class="line"/><text x="766" y="418" class="s">да</text>
+  <rect x="570" y="432" width="360" height="76" class="ok"/><text x="750" y="463" class="t"><tspan x="750">Зачувај сесија</tspan><tspan x="750" dy="22">со статус pending</tspan></text>
+  <path d="M750 508V535" class="line"/>
+  <polygon points="750,535 875,590 750,645 625,590" class="decision"/><text x="750" y="584" class="t"><tspan x="750">Одлука на</tspan><tspan x="750" dy="22">менторот</tspan></text>
+  <path d="M625 590H340V675" class="line"/><text x="470" y="577" class="s">одбива</text>
+  <rect x="175" y="677" width="330" height="70" class="bad"/><text x="340" y="720" class="t">Статус declined</text>
+  <path d="M875 590H1165V675" class="line"/><text x="1000" y="577" class="s">прифаќа</text>
+  <rect x="995" y="677" width="340" height="82" class="ok"/><text x="1165" y="709" class="t"><tspan x="1165">Статус accepted;</tspan><tspan x="1165" dy="23">создади Jitsi URL ако треба</tspan></text>
+  <path d="M750 645V677H645V780" class="line"/><text x="667" y="666" class="s">презакажува</text>
+  <rect x="485" y="782" width="320" height="76" class="node"/><text x="645" y="814" class="t"><tspan x="645">Rescheduled;</tspan><tspan x="645" dy="22">учесник избира нов термин</tspan></text>
+  <path d="M645 782V620H625" class="line"/>
+  <path d="M1165 759V790" class="line"/>
+  <rect x="995" y="792" width="340" height="75" class="node"/><text x="1165" y="823" class="t"><tspan x="1165">Учесник се приклучува</tspan><tspan x="1165" dy="22">на Jitsi сесијата</tspan></text>
+  <path d="M1335 720H1430V790" class="line"/><text x="1365" y="704" class="s">откажува</text>
+  <rect x="1325" y="792" width="160" height="75" class="bad"/><text x="1405" y="823" class="t"><tspan x="1405">Статус</tspan><tspan x="1405" dy="22">cancelled</tspan></text>
+  <path d="M1165 867V895" class="line"/>
+  <rect x="995" y="897" width="340" height="72" class="ok"/><text x="1165" y="928" class="t"><tspan x="1165">Менторот ја завршува</tspan><tspan x="1165" dy="22">сесијата</tspan></text>
+  <path d="M995 933H850V980" class="line"/>
+  <rect x="675" y="982" width="350" height="58" class="decision"/><text x="850" y="1007" class="t"><tspan x="850">Учесник остава</tspan><tspan x="850" dy="21">рецензија?</tspan></text>
+  <path d="M675 1010H500" class="line"/><text x="590" y="997" class="s">да: проверка + зачувување</text>
+  <rect x="125" y="982" width="370" height="58" class="ok"/><text x="310" y="1007" class="t"><tspan x="310">Завршено;</tspan><tspan x="310" dy="21">рецензијата е optional</tspan></text>
+</svg>

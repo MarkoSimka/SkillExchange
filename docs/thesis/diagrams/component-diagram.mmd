@@ -1,0 +1,25 @@
+flowchart LR
+  subgraph UI["Клиентски слој"]
+    pages["React страници и компоненти"]
+    state["AuthContext и custom hooks"]
+    api["API модули и apiClient<br/>Bearer JWT · JSON"]
+    pages --> state
+    state --> api
+  end
+
+  api <-->|"HTTP / JSON · /api/v1"| controllers["Symfony API контролери"]
+  subgraph Backend["Symfony backend"]
+    controllers --> services["Апликациски сервиси"]
+    services --> contracts["Repository договори"]
+    contracts --> repositories["Doctrine repository адаптери"]
+    repositories --> orm["Doctrine ORM / DBAL"]
+    auth["Symfony Security + Lexik JWT"]
+    controllers <--> auth
+    services --> meeting["MeetingServiceInterface"]
+    services --> storage["FileStorageInterface"]
+  end
+
+  orm <-->|"SQL"| database[("Релациска база<br/>MySQL-компатибилна шема")]
+  meeting --> jitsi["Jitsi Meet<br/>meet.jit.si + IFrame API"]
+  storage --> filesystem[("Локален filesystem<br/>backend/public")]
+  storage -. "метаподатоци" .-> orm

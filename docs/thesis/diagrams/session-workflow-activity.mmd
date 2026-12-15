@@ -1,0 +1,27 @@
+flowchart TD
+  start((Почеток)) --> discover["Ученик пребарува ментор"]
+  discover --> request["Избира mentor, skill, термин<br/>и бара сесија"]
+  request --> validate["Backend проверува учесници,<br/>skill и задолжителни полиња"]
+  validate --> valid{"Барањето валидно?"}
+  valid -->|Не| requestError["Врати грешка; не креирај сесија"]
+  requestError --> endFail((Барањето не е создадено))
+  valid -->|Да| pending["Зачувај сесија со<br/>статус pending"]
+  pending --> mentorDecision{"Одлука на менторот"}
+  mentorDecision -->|Одбие| declined["Статус declined"]
+  declined --> endDeclined((Одбиено))
+  mentorDecision -->|Прифати| accepted["Статус accepted;<br/>создади Jitsi URL ако недостасува"]
+  mentorDecision -->|Потребна промена| reschedule["Backend API: учесник презакажува;<br/>статус rescheduled (GUI не е потврден)"]
+  reschedule --> mentorDecision
+  accepted --> change{"Откажување?"}
+  change -->|Да| cancelled["Статус cancelled"]
+  cancelled --> endCancelled((Откажано))
+  change -->|Не| meeting["Учесник се приклучува<br/>на средба во дозволен период"]
+  meeting --> complete["Менторот означува<br/>сесија completed"]
+  complete --> review{"Учесник остава<br/>рецензија?"}
+  review -->|Да| reviewCheck["Backend проверува учество,<br/>статус и дупликат"]
+  reviewCheck --> reviewOk{"Рецензијата валидна?"}
+  reviewOk -->|Да| saveReview["Зачувај rating/comment"]
+  saveReview --> endDone((Завршено и оценето))
+  reviewOk -->|Не| reviewError["Прикажи грешка;<br/>не зачувувај рецензија"]
+  reviewError --> endDone
+  review -->|Не| endDone

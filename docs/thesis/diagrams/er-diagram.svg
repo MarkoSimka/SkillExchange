@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1760" height="1120" viewBox="0 0 1760 1120" role="img" aria-labelledby="title desc">
+  <title id="title">ER-дијаграм на SkillExchange</title>
+  <desc id="desc">Приказ на 15 мапирани ентитети, примарни и странски клучеви и главни one-to-many врски. Деталната ER спецификација е во придружниот Mermaid извор.</desc>
+  <defs>
+    <marker id="arr" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="#64748b"/></marker>
+    <style>
+      .card{fill:#fff;stroke:#334155;stroke-width:1.8;rx:9}.user{fill:#dbeafe;stroke:#2563eb;stroke-width:2.4;rx:10}.name{font:700 17px sans-serif;fill:#0f172a}.field{font:14px monospace;fill:#334155}.edge{fill:none;stroke:#94a3b8;stroke-width:1.5;marker-end:url(#arr)}.rel{font:12px sans-serif;fill:#475569}.note{font:15px sans-serif;fill:#334155}
+    </style>
+  </defs>
+  <rect width="1760" height="1120" fill="#fff"/>
+  <text x="35" y="34" class="note">Кардиналностите се 1:N; „PK“, „FK“ и „UNQ“ ги означуваат клучевите/ограничувањата. Целосните полиња и релации се во er-diagram.mmd.</text>
+
+  <path d="M840 170 C790 190 700 190 665 220" class="edge"/><text x="700" y="191" class="rel">1:N UserSkill</text>
+  <path d="M920 170 C980 190 1060 192 1135 220" class="edge"/><text x="1015" y="191" class="rel">1:N AvailabilitySlot</text>
+  <path d="M1020 145 C1240 170 1420 175 1555 220" class="edge"/><text x="1310" y="190" class="rel">1:N Session (mentor)</text>
+  <path d="M850 170 C740 290 680 385 610 455" class="edge"/><text x="688" y="359" class="rel">1:N Project</text>
+  <path d="M1050 155 C1230 195 1435 205 1600 220" class="edge"/><text x="1380" y="210" class="rel">learner role</text>
+  <path d="M850 170 C700 420 455 600 255 690" class="edge"/><text x="510" y="560" class="rel">1:N CommunityPost</text>
+  <path d="M1095 100 H1740 V430 H1095 V455" class="edge"/><text x="1410" y="420" class="rel">1:N Achievement</text>
+  <path d="M930 170 C800 500 710 760 665 930" class="edge"/><text x="700" y="760" class="rel">1:N Connection*</text>
+  <path d="M960 170 C1040 440 1100 650 1130 930" class="edge"/><text x="1050" y="790" class="rel">1:N FileMetadata</text>
+  <path d="M900 170 C950 360 1040 520 1095 690" class="edge"/><text x="1000" y="520" class="rel">1:N PostComment author</text>
+  <path d="M1095 120 H1740 V650 H1525 V690" class="edge"/><text x="1540" y="640" class="rel">1:N PostLike user</text>
+  <path d="M430 290 H470" class="edge"/><text x="420" y="276" class="rel">1:N</text>
+  <path d="M430 350 V390 H1310 V330 H1330" class="edge"/><text x="780" y="384" class="rel">Skill 1:N Session</text>
+  <path d="M1330 335 H1260 V405 H430 V480" class="edge"/><text x="860" y="397" class="rel">1:N Review</text>
+  <path d="M1330 530 C1190 590 1030 650 860 730" class="edge"/><text x="1090" y="622" class="rel">1:N UserBadge</text>
+  <path d="M235 825 V850 H1095 V690" class="edge"/><text x="670" y="844" class="rel">1:N comments</text>
+  <path d="M250 825 V865 H1525 V690" class="edge"/><text x="1180" y="859" class="rel">1:N likes</text>
+
+  <rect x="665" y="55" width="430" height="115" class="user"/>
+  <text x="685" y="82" class="name">USER</text>
+  <text x="685" y="105" class="field">id PK · username UNQ · email UNQ</text>
+  <text x="685" y="127" class="field">password · slug UNQ · profile fields</text>
+  <text x="685" y="149" class="field">created_at · updated_at</text>
+
+  <rect x="40" y="220" width="390" height="140" class="card"/>
+  <text x="58" y="247" class="name">SKILL</text><text x="58" y="272" class="field">id PK · name UNQ · category</text><text x="58" y="296" class="field">description</text>
+  <rect x="470" y="220" width="390" height="140" class="card"/>
+  <text x="488" y="247" class="name">USER_SKILL</text><text x="488" y="272" class="field">id PK · user_id FK · skill_id FK</text><text x="488" y="296" class="field">intent · level</text><text x="488" y="320" class="field">UNQ(user_id, skill_id, intent)</text>
+  <rect x="900" y="220" width="390" height="140" class="card"/>
+  <text x="918" y="247" class="name">AVAILABILITY_SLOT</text><text x="918" y="272" class="field">id PK · user_id FK · day_of_week</text><text x="918" y="296" class="field">start_time · end_time · timezone</text><text x="918" y="320" class="field">enabled</text>
+  <rect x="1330" y="220" width="390" height="140" class="card"/>
+  <text x="1348" y="247" class="name">SESSION</text><text x="1348" y="272" class="field">id PK · learner_id FK · mentor_id FK</text><text x="1348" y="296" class="field">skill_id FK · scheduled_at · duration</text><text x="1348" y="320" class="field">meeting_url · status · title</text>
+
+  <rect x="40" y="455" width="390" height="140" class="card"/>
+  <text x="58" y="482" class="name">REVIEW</text><text x="58" y="507" class="field">id PK · session_id FK · reviewer_id FK</text><text x="58" y="531" class="field">reviewee_id FK · rating · comment</text><text x="58" y="555" class="field">UNQ(session_id, reviewer_id)</text>
+  <rect x="470" y="455" width="390" height="140" class="card"/>
+  <text x="488" y="482" class="name">PROJECT</text><text x="488" y="507" class="field">id PK · user_id FK · title</text><text x="488" y="531" class="field">description · open_source · tags JSON</text><text x="488" y="555" class="field">image_url · timestamps</text>
+  <rect x="900" y="455" width="390" height="140" class="card"/>
+  <text x="918" y="482" class="name">ACHIEVEMENT</text><text x="918" y="507" class="field">id PK · user_id FK · title</text><text x="918" y="531" class="field">description · icon · achieved_at</text>
+  <rect x="1330" y="455" width="390" height="140" class="card"/>
+  <text x="1348" y="482" class="name">BADGE</text><text x="1348" y="507" class="field">id PK · name UNQ · description</text><text x="1348" y="531" class="field">icon · requirement</text>
+
+  <rect x="40" y="690" width="390" height="135" class="card"/>
+  <text x="58" y="717" class="name">COMMUNITY_POST</text><text x="58" y="742" class="field">id PK · author_id FK · content</text><text x="58" y="766" class="field">image_url · timestamps</text>
+  <rect x="470" y="690" width="390" height="135" class="card"/>
+  <text x="488" y="717" class="name">POST_COMMENT</text><text x="488" y="742" class="field">id PK · post_id FK · author_id FK</text><text x="488" y="766" class="field">content · timestamps</text>
+  <rect x="900" y="690" width="390" height="135" class="card"/>
+  <text x="918" y="717" class="name">USER_BADGE</text><text x="918" y="742" class="field">id PK · user_id FK · badge_id FK</text><text x="918" y="766" class="field">awarded_at · UNQ(user_id, badge_id)</text>
+  <rect x="1330" y="690" width="390" height="135" class="card"/>
+  <text x="1348" y="717" class="name">POST_LIKE</text><text x="1348" y="742" class="field">id PK · post_id FK · user_id FK</text><text x="1348" y="766" class="field">created_at · UNQ(post_id, user_id)</text>
+
+  <rect x="470" y="930" width="390" height="135" class="card"/>
+  <text x="488" y="957" class="name">CONNECTION</text><text x="488" y="982" class="field">id PK · follower_id FK</text><text x="488" y="1006" class="field">following_id FK · created_at</text><text x="488" y="1030" class="field">UNQ(follower_id, following_id)</text>
+  <rect x="900" y="930" width="390" height="135" class="card"/>
+  <text x="918" y="957" class="name">FILE_METADATA</text><text x="918" y="982" class="field">id PK · user_id FK · stored_key</text><text x="918" y="1006" class="field">filename · mime_type · file_size</text><text x="918" y="1030" class="field">s3_key nullable · created_at</text>
+  <text x="40" y="1095" class="rel">* Connection има две FK улоги кон USER: follower и following. SESSION и REVIEW исто така имаат по две улоги кон USER.</text>
+</svg>

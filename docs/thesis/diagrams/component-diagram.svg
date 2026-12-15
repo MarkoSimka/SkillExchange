@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="780" viewBox="0 0 1400 780" role="img" aria-labelledby="title desc">
+  <title id="title">Компонентна архитектура на SkillExchange</title>
+  <desc id="desc">React клиент комуницира со Symfony API, сервисен слој, Doctrine и база; Jitsi и локално складирање се надворешни адаптери.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#475569"/>
+    </marker>
+    <style>
+      .box{rx:14;stroke-width:2}.client{fill:#e0f2fe;stroke:#0284c7}.backend{fill:#ede9fe;stroke:#7c3aed}.data{fill:#dcfce7;stroke:#16a34a}.external{fill:#fff7ed;stroke:#ea580c}
+      .head{font:700 22px sans-serif;fill:#0f172a}.text{font:16px sans-serif;fill:#334155}.label{font:14px sans-serif;fill:#475569}.edge{fill:none;stroke:#475569;stroke-width:2.4;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect x="0" y="0" width="1400" height="780" fill="#ffffff"/>
+  <text x="50" y="48" class="head">Клиентски слој</text>
+  <rect x="45" y="75" width="320" height="150" class="box client"/>
+  <text x="70" y="112" class="head">React + TypeScript</text>
+  <text x="70" y="145" class="text">Страници и UI компоненти</text>
+  <text x="70" y="173" class="text">AuthContext и custom hooks</text>
+  <text x="70" y="201" class="text">API модули / apiClient</text>
+
+  <rect x="465" y="75" width="310" height="130" class="box backend"/>
+  <text x="490" y="112" class="head">Symfony контролери</text>
+  <text x="490" y="145" class="text">HTTP /api/v1 · JSON</text>
+  <text x="490" y="173" class="text">JWT firewall / Lexik JWT</text>
+
+  <rect x="465" y="275" width="310" height="115" class="box backend"/>
+  <text x="490" y="315" class="head">Апликациски сервиси</text>
+  <text x="490" y="347" class="text">Доменски правила и текови</text>
+  <text x="490" y="375" class="text">Сесија · ментор · заедница</text>
+
+  <rect x="465" y="455" width="310" height="120" class="box backend"/>
+  <text x="490" y="495" class="head">Repository договори</text>
+  <text x="490" y="527" class="text">Doctrine адаптери</text>
+  <text x="490" y="555" class="text">Читање и зачувување</text>
+
+  <rect x="465" y="645" width="310" height="95" class="box data"/>
+  <text x="490" y="685" class="head">Doctrine ORM / DBAL</text>
+  <text x="490" y="715" class="text">Ентитети и миграции</text>
+
+  <rect x="970" y="645" width="350" height="95" class="box data"/>
+  <text x="995" y="685" class="head">Релациска база</text>
+  <text x="995" y="715" class="text">MySQL-компатибилна шема</text>
+
+  <rect x="970" y="265" width="350" height="115" class="box external"/>
+  <text x="995" y="305" class="head">Jitsi Meet</text>
+  <text x="995" y="337" class="text">meet.jit.si · IFrame API</text>
+  <text x="995" y="365" class="text">Надворешна видео-услуга</text>
+
+  <rect x="970" y="455" width="350" height="120" class="box external"/>
+  <text x="995" y="495" class="head">LocalFileStorage</text>
+  <text x="995" y="527" class="text">backend/public</text>
+  <text x="995" y="555" class="text">FileMetadata во база</text>
+
+  <path d="M365 150 H465" class="edge"/>
+  <text x="375" y="136" class="label">Bearer JWT · JSON</text>
+  <path d="M620 205 V275" class="edge"/>
+  <path d="M620 390 V455" class="edge"/>
+  <path d="M620 575 V645" class="edge"/>
+  <path d="M775 692 H970" class="edge"/>
+  <text x="822" y="678" class="label">ORM / SQL</text>
+  <path d="M775 330 H865 V322 H970" class="edge"/>
+  <text x="815" y="309" class="label">Meeting service</text>
+  <path d="M775 515 H970" class="edge"/>
+  <text x="817" y="501" class="label">Storage service</text>
+</svg>

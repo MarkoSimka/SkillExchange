@@ -1,0 +1,20 @@
+flowchart TD
+  start((Почеток)) --> open["Учесник отвора<br/>/sessions/{id}/meeting"]
+  open --> joinRequest["Клиент повикува<br/>POST /sessions/{id}/join"]
+  joinRequest --> sessionFound{"Сесијата постои?"}
+  sessionFound -->|Не| apiError["API враќа грешка;<br/>прикажи повратна врска"]
+  sessionFound -->|Да| participant{"Корисникот е<br/>ментор или ученик?"}
+  participant -->|Не| apiError
+  participant -->|Да| allowedStatus{"Статус е accepted<br/>или completed?"}
+  allowedStatus -->|Не| apiError
+  allowedStatus -->|Да| createRoom["Создај URL ако е потребно;<br/>име skillexchange-session-{id}"]
+  createRoom --> returnRoom["Врати сесија, joinUrl<br/>и meetingRoom"]
+  returnRoom --> loadJitsi["Вчитај Jitsi External API<br/>и вгради IFrame"]
+  loadJitsi --> scriptOk{"Скриптата и собата<br/>се достапни?"}
+  scriptOk -->|Не| loadError["Прикажи грешка за состанок"]
+  scriptOk -->|Да| inMeeting["Учесник разговара во Jitsi"]
+  inMeeting --> leave["Учесник избира Leave<br/>или го напушта Jitsi"]
+  leave --> detail["Врати се на детали<br/>за сесијата"]
+  detail --> end((Крај))
+  apiError --> end
+  loadError --> end
